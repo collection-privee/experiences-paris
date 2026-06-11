@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paris — Expériences privées</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noir:#0A0A09;
+    --noir-2:#111110;
+    --ivoire:#EDE8DE;
+    --ivoire-70:rgba(237,232,222,.72);
+    --ivoire-50:rgba(237,232,222,.5);
+    --or:#C9A961;
+    --or-45:rgba(201,169,97,.45);
+    --or-20:rgba(201,169,97,.2);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--noir);
+    color:var(--ivoire);
+    font-family:'Lora',serif;
+    font-weight:400;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* ---------- cadre hairline ---------- */
+  .frame{
+    position:fixed;inset:14px;
+    border:1px solid var(--or-45);
+    pointer-events:none;z-index:60;
+  }
+  /* ---------- structure ---------- */
+  .wrap{max-width:860px;margin:0 auto;padding:0 36px}
+  /* ---------- header ---------- */
+  header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:44px 0 0;
+  }
+  .brand{
+    font-family:'Poppins',sans-serif;font-weight:400;
+    font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--ivoire-70);
+  }
+  .lang{display:flex;gap:4px;font-family:'Poppins',sans-serif}
+  .lang button{
+    background:none;border:none;cursor:pointer;
+    font-family:inherit;font-size:.68rem;letter-spacing:.18em;
+    color:var(--ivoire-50);padding:6px 9px;
+    border-bottom:1px solid transparent;
+    transition:color .25s,border-color .25s;
+  }
+  .lang button:hover{color:var(--ivoire)}
+  .lang button.active{color:var(--or);border-bottom-color:var(--or)}
+  .lang button:focus-visible{outline:1px solid var(--or);outline-offset:2px}
+  /* ---------- hero ---------- */
+  .hero{padding:120px 0 110px;text-align:center}
+  .eyebrow{
+    font-family:'Poppins',sans-serif;font-weight:400;
+    font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--or);margin-bottom:34px;
+  }
+  h1{
+    font-family:'Lora',serif;font-weight:500;font-style:italic;
+    font-size:clamp(2.1rem,5.4vw,3.4rem);
+    line-height:1.22;letter-spacing:.005em;
+    max-width:18ch;margin:0 auto 30px;
+  }
+  .hero p{
+    max-width:54ch;margin:0 auto;
+    font-size:1.02rem;color:var(--ivoire-70);
+  }
+  /* ---------- ornement ---------- */
+  .orn{
+    display:flex;align-items:center;justify-content:center;gap:18px;
+    margin:0 auto;
+  }
+  .orn::before,.orn::after{
+    content:"";height:1px;width:72px;background:var(--or-45);
+  }
+  .orn span{color:var(--or);font-size:.6rem;letter-spacing:0}
+  /* ---------- expérience ---------- */
+  .exp{padding:96px 0}
+  .exp .eyebrow{margin-bottom:22px;text-align:center}
+  .exp h2{
+    font-family:'Lora',serif;font-weight:500;
+    font-size:clamp(1.5rem,3.4vw,2.15rem);
+    line-height:1.3;text-align:center;
+    max-width:24ch;margin:0 auto 26px;
+  }
+  .exp .lead{
+    text-align:center;font-style:italic;
+    color:var(--ivoire-70);max-width:52ch;
+    margin:0 auto 58px;font-size:1.02rem;
+  }
+  .cols{
+    display:grid;grid-template-columns:1fr 1fr;gap:56px;
+  }
+  .col h3{
+    font-family:'Poppins',sans-serif;font-weight:400;
+    font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--ivoire-50);margin-bottom:22px;
+    padding-bottom:12px;border-bottom:1px solid var(--or-20);
+  }
+  .col ul{list-style:none}
+  .col li{
+    font-size:.94rem;color:var(--ivoire-70);
+    padding:9px 0 9px 22px;position:relative;line-height:1.55;
+  }
+  .col li::before{
+    content:"·";position:absolute;left:4px;color:var(--or);
+  }
+  /* ---------- sur mesure ---------- */
+  .bespoke{padding:110px 0 70px;text-align:center}
+  .bespoke h2{
+    font-family:'Lora',serif;font-weight:500;font-style:italic;
+    font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.3;
+    margin:26px auto;max-width:22ch;
+  }
+  .bespoke p{
+    max-width:54ch;margin:0 auto 48px;
+    color:var(--ivoire-70);font-size:1rem;
+  }
+  .cta-note{
+    font-family:'Poppins',sans-serif;font-weight:300;
+    font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;
+    color:var(--ivoire-50);margin-bottom:34px;
+  }
+  .cta{
+    display:inline-block;
+    font-family:'Poppins',sans-serif;font-weight:400;
+    font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--or);text-decoration:none;
+    border:1px solid var(--or-45);
+    padding:17px 42px;
+    transition:background .3s,color .3s;
+  }
+  .cta:hover{background:var(--or);color:var(--noir)}
+  .cta:focus-visible{outline:1px solid var(--or);outline-offset:3px}
+  /* ---------- footer ---------- */
+  footer{
+    padding:46px 0 64px;text-align:center;
+    font-family:'Poppins',sans-serif;font-weight:300;
+    font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--ivoire-50);
+  }
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+  /* ---------- mobile ---------- */
+  @media (max-width:640px){
+    .frame{inset:9px}
+    .wrap{padding:0 26px}
+    header{flex-direction:column;gap:18px;padding-top:36px}
+    .hero{padding:84px 0 78px}
+    .exp{padding:72px 0}
+    .cols{grid-template-columns:1fr;gap:40px}
+    .bespoke{padding:84px 0 56px}
+  }
+</style>
+</head>
+<body>
+<div class="frame" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <header>
+    <div class="brand" data-t="brand"></div>
+    <nav class="lang" aria-label="Language">
+      <button type="button" data-lang="fr">FR</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="nl">NL</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow" data-t="heroEyebrow"></div>
+    <h1 data-t="heroTitle"></h1>
+    <p data-t="heroSub"></p>
+  </section>
+
+  <div class="orn reveal"><span>✦</span></div>
+
+  <main id="experiences"></main>
+
+  <section class="bespoke reveal">
+    <div class="eyebrow" data-t="bespokeEyebrow"></div>
+    <h2 data-t="bespokeTitle"></h2>
+    <p data-t="bespokeText"></p>
+    <div class="cta-note" data-t="ctaNote"></div>
+    <a class="cta" id="ctaBtn" href="https://wa.me/3228081285" data-t="cta"></a>
+  </section>
+
+  <footer data-t="footer"></footer>
+
+</div>
+
+<script>
+const i18n = {
+  fr: {
+    brand: "Paris · Expériences privées",
+    heroEyebrow: "Collection privée — Paris",
+    heroTitle: "Paris ne se visite pas. Il s’ouvre.",
+    heroSub: "Quatre expériences confidentielles pour accéder à l’histoire, aux savoir-faire et à l’art de vivre qui font rayonner Paris depuis des siècles. Chaque parcours est privé, et entièrement adapté à vos envies.",
+    itinLabel: "Itinéraire",
+    highLabel: "Ce que vous vivrez",
+    bespokeEyebrow: "Sur mesure",
+    bespokeTitle: "Au-delà de ces quatre parcours",
+    bespokeText: "Chaque expérience peut être adaptée au profil et aux attentes de chacun. Un parcours entièrement sur mesure peut également être imaginé autour d’une passion, d’une période historique, d’un personnage, d’un artisanat — ou de tout autre aspect de la culture française.",
+    cta: "Composer votre expérience",
+    ctaNote: "Durée, format et tarif — entièrement sur mesure",
+    waText: "Bonjour, je souhaite composer une expérience privée à Paris.",
+    footer: "Sur demande uniquement · Paris",
+    exps: [
+      {
+        eyebrow: "I — Gastronomie",
+        title: "Cook Paris Like a French Chef",
+        lead: "Une immersion dans l’art de vivre à la française à travers la gastronomie, guidée par une ancienne cheffe et son réseau d’artisans parisiens.",
+        itin: ["Marché d’Aligre ou autre marché parisien","Rencontre avec des artisans sélectionnés — fromager, boulanger, caviste","Retour à votre appartement ou votre suite","Préparation et dégustation d’un déjeuner français"],
+        high: ["Faire son marché comme un Parisien et choisir ses produits comme un chef","Décoder les rituels de la table française, du fromage au vin","Échanger avec des artisans passionnés et découvrir leur savoir-faire","Repartir avec des techniques et recettes reproductibles chez soi"]
+      },
+      {
+        eyebrow: "II — Patrimoine",
+        title: "Hidden Paris for Cultured Travellers",
+        lead: "Une promenade élégante à travers un Paris ignoré des visiteurs, mais profondément ancré dans l’histoire de la capitale.",
+        itin: ["Palais-Royal","Galerie Vivienne","Passage des Panoramas","Adresses discrètes au fil du parcours"],
+        high: ["Les intrigues de cour qui animaient le Palais-Royal","Les passages couverts qui ont révolutionné le commerce parisien","La naissance de la publicité, de la presse et de la consommation moderne","Un Paris confidentiel, à deux pas de ses lieux les plus emblématiques"]
+      },
+      {
+        eyebrow: "III — Luxe",
+        title: "The Birth of Luxury: How Paris Invented Desire",
+        lead: "Une exploration des lieux où sont nés les codes du luxe, de l’élégance et du prestige qui font rayonner Paris dans le monde entier.",
+        itin: ["Place Vendôme","Rue de la Paix","Palais Garnier","Avenue Montaigne"],
+        high: ["Les coulisses de la naissance du luxe parisien","Comment Paris a inventé la notion moderne de marque de luxe","Les personnalités, maisons et stratégies qui ont façonné l’industrie","Un regard nouveau sur la capitale, à travers le prisme du désir et du raffinement"]
+      },
+      {
+        eyebrow: "IV — Art de recevoir",
+        title: "The Art of Entertaining, the Parisian Way",
+        lead: "Une plongée dans les codes sociaux, l’art de recevoir et l’élégance qui ont façonné la société parisienne au fil des siècles.",
+        itin: ["Faubourg Saint-Honoré","Place de la Concorde","Jardin des Tuileries","Place Vendôme"],
+        high: ["Comment les élites parisiennes recevaient, dînaient et tissaient leurs réseaux","Les traditions françaises de l’hospitalité et de la conversation","Les codes de l’élégance et du savoir-vivre à la parisienne","L’histoire racontée par les usages, les rituels et l’art de vivre"]
+      }
+    ]
+  },
+  en: {
+    brand: "Paris · Private Experiences",
+    heroEyebrow: "Private Collection — Paris",
+    heroTitle: "You don’t visit Paris. It opens to you.",
+    heroSub: "Four confidential experiences granting access to the history, craftsmanship and art de vivre that have made Paris radiate for centuries. Every itinerary is private, and entirely tailored to you.",
+    itinLabel: "Itinerary",
+    highLabel: "What you will experience",
+    bespokeEyebrow: "Bespoke",
+    bespokeTitle: "Beyond these four journeys",
+    bespokeText: "Each experience can be tailored to every guest’s profile and expectations. A fully bespoke journey can also be designed around a passion, a historical era, a figure, a craft — or any other facet of French culture.",
+    cta: "Compose your experience",
+    ctaNote: "Duration, format and rate — entirely tailor-made",
+    waText: "Hello, I would like to compose a private experience in Paris.",
+    footer: "By request only · Paris",
+    exps: [
+      {
+        eyebrow: "I — Gastronomy",
+        title: "Cook Paris Like a French Chef",
+        lead: "An immersion in the French art de vivre through gastronomy, led by a former chef and her network of Parisian artisans.",
+        itin: ["Marché d’Aligre or another Parisian market","Meetings with selected artisans — cheesemonger, baker, wine merchant","Return to your apartment or suite","Preparation and tasting of a French lunch"],
+        high: ["Shop the market like a Parisian and select produce like a chef","Decode the rituals of the French table, from cheese to wine","Meet passionate artisans and discover their craft","Leave with techniques and recipes you can recreate at home"]
+      },
+      {
+        eyebrow: "II — Heritage",
+        title: "Hidden Paris for Cultured Travellers",
+        lead: "An elegant walk through a Paris most visitors never see, yet deeply rooted in the history of the capital.",
+        itin: ["Palais-Royal","Galerie Vivienne","Passage des Panoramas","Discreet addresses along the way"],
+        high: ["The court intrigues that once animated the Palais-Royal","The covered passages that revolutionised Parisian commerce","The birth of advertising, the press and modern consumption","A confidential Paris, steps away from its most iconic landmarks"]
+      },
+      {
+        eyebrow: "III — Luxury",
+        title: "The Birth of Luxury: How Paris Invented Desire",
+        lead: "An exploration of the places where the codes of luxury, elegance and prestige were born — and still make Paris radiate worldwide.",
+        itin: ["Place Vendôme","Rue de la Paix","Palais Garnier","Avenue Montaigne"],
+        high: ["Behind the scenes of the birth of Parisian luxury","How Paris invented the modern notion of the luxury brand","The personalities, houses and strategies that shaped the industry","A new perspective on the capital, through the lens of desire and refinement"]
+      },
+      {
+        eyebrow: "IV — Entertaining",
+        title: "The Art of Entertaining, the Parisian Way",
+        lead: "A journey into the social codes, the art of entertaining and the elegance that shaped Parisian society over the centuries.",
+        itin: ["Faubourg Saint-Honoré","Place de la Concorde","Jardin des Tuileries","Place Vendôme"],
+        high: ["How Parisian elites entertained, dined and built their networks","French traditions of hospitality and conversation","The codes of elegance and savoir-vivre, the Parisian way","History told through customs, rituals and the art of living"]
+      }
+    ]
+  },
+  nl: {
+    brand: "Parijs · Privé-ervaringen",
+    heroEyebrow: "Privécollectie — Parijs",
+    heroTitle: "Parijs bezoek je niet. Het opent zijn deuren.",
+    heroSub: "Vier vertrouwelijke ervaringen die toegang geven tot de geschiedenis, het vakmanschap en de levenskunst die Parijs al eeuwenlang doen stralen. Elk parcours is privé en volledig op maat.",
+    itinLabel: "Route",
+    highLabel: "Wat u beleeft",
+    bespokeEyebrow: "Op maat",
+    bespokeTitle: "Voorbij deze vier routes",
+    bespokeText: "Elke ervaring kan worden aangepast aan het profiel en de verwachtingen van elke gast. Een volledig op maat gemaakt parcours kan eveneens worden ontworpen rond een passie, een historische periode, een figuur, een ambacht — of elk ander aspect van de Franse cultuur.",
+    cta: "Stel uw ervaring samen",
+    ctaNote: "Duur, formule en tarief — volledig op maat",
+    waText: "Goedendag, ik wil graag een privé-ervaring in Parijs samenstellen.",
+    footer: "Enkel op aanvraag · Parijs",
+    exps: [
+      {
+        eyebrow: "I — Gastronomie",
+        title: "Cook Paris Like a French Chef",
+        lead: "Een onderdompeling in de Franse levenskunst via de gastronomie, begeleid door een voormalige chef en haar netwerk van Parijse ambachtslieden.",
+        itin: ["Marché d’Aligre of een andere Parijse markt","Ontmoetingen met geselecteerde ambachtslieden — kaasmeester, bakker, wijnhandelaar","Terug naar uw appartement of suite","Bereiding en degustatie van een Franse lunch"],
+        high: ["Boodschappen doen als een Parijzenaar en producten kiezen als een chef","De rituelen van de Franse tafel ontcijferen, van kaas tot wijn","Gepassioneerde ambachtslieden ontmoeten en hun vakmanschap ontdekken","Naar huis gaan met technieken en recepten die u zelf kunt herhalen"]
+      },
+      {
+        eyebrow: "II — Erfgoed",
+        title: "Hidden Paris for Cultured Travellers",
+        lead: "Een elegante wandeling door een Parijs dat de meeste bezoekers nooit zien, maar diep geworteld is in de geschiedenis van de hoofdstad.",
+        itin: ["Palais-Royal","Galerie Vivienne","Passage des Panoramas","Discrete adressen onderweg"],
+        high: ["De hofintriges die het Palais-Royal ooit beheersten","De overdekte passages die de Parijse handel revolutioneerden","Het ontstaan van reclame, pers en moderne consumptie","Een vertrouwelijk Parijs, op enkele stappen van zijn iconische plekken"]
+      },
+      {
+        eyebrow: "III — Luxe",
+        title: "The Birth of Luxury: How Paris Invented Desire",
+        lead: "Een verkenning van de plekken waar de codes van luxe, elegantie en prestige zijn ontstaan — en Parijs wereldwijd doen stralen.",
+        itin: ["Place Vendôme","Rue de la Paix","Palais Garnier","Avenue Montaigne"],
+        high: ["Achter de schermen van het ontstaan van de Parijse luxe","Hoe Parijs het moderne begrip van het luxemerk uitvond","De persoonlijkheden, huizen en strategieën die de industrie vormden","Een nieuwe blik op de hoofdstad, door de lens van verlangen en verfijning"]
+      },
+      {
+        eyebrow: "IV — Ontvangstkunst",
+        title: "The Art of Entertaining, the Parisian Way",
+        lead: "Een duik in de sociale codes, de kunst van het ontvangen en de elegantie die de Parijse samenleving eeuwenlang hebben gevormd.",
+        itin: ["Faubourg Saint-Honoré","Place de la Concorde","Jardin des Tuileries","Place Vendôme"],
+        high: ["Hoe de Parijse elite ontving, dineerde en netwerken opbouwde","Franse tradities van gastvrijheid en conversatie","De codes van elegantie en savoir-vivre op zijn Parijs","Geschiedenis verteld via gebruiken, rituelen en levenskunst"]
+      }
+    ]
+  }
+};
+
+const $$ = s => document.querySelectorAll(s);
+let current = "fr";
+
+function esc(t){const d=document.createElement("div");d.textContent=t;return d.innerHTML;}
+
+function render(lang){
+  current = lang;
+  const t = i18n[lang];
+  document.documentElement.lang = lang;
+  $$("[data-t]").forEach(el => { el.textContent = t[el.dataset.t]; });
+  document.getElementById("ctaBtn").href = "https://wa.me/3228081285?text=" + encodeURIComponent(t.waText);
+  $$(".lang button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+
+  const main = document.getElementById("experiences");
+  main.innerHTML = t.exps.map((e,i) => `
+    <article class="exp reveal">
+      <div class="eyebrow">${esc(e.eyebrow)}</div>
+      <h2>${esc(e.title)}</h2>
+      <p class="lead">${esc(e.lead)}</p>
+      <div class="cols">
+        <div class="col">
+          <h3>${esc(t.itinLabel)}</h3>
+          <ul>${e.itin.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+        </div>
+        <div class="col">
+          <h3>${esc(t.highLabel)}</h3>
+          <ul>${e.high.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+        </div>
+      </div>
+    </article>
+    ${i < t.exps.length-1 ? '<div class="orn reveal"><span>✦</span></div>' : ''}
+  `).join("");
+
+  observeReveals();
+}
+
+let observer;
+function observeReveals(){
+  if (observer) observer.disconnect();
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    $$(".reveal").forEach(el => el.classList.add("in"));
+    return;
+  }
+  observer = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); observer.unobserve(en.target); } });
+  }, {threshold:.12});
+  $$(".reveal").forEach(el => observer.observe(el));
+}
+
+$$(".lang button").forEach(b => b.addEventListener("click", () => render(b.dataset.lang)));
+render("fr");
+</script>
+</body>
+</html>
